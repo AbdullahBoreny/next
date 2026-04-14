@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 export default async function Post({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; }>;
 }) {
   const { id } = await params;
   const post = await prisma.post.findUnique({
@@ -27,6 +27,7 @@ export default async function Post({
           {post.content || "No content available."}
         </div>
       </article>
+      
     </div>
   );
 }

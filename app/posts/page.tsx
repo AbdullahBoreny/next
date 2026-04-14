@@ -1,5 +1,4 @@
 import prisma from "@/lib/prisma";
-
 export default async function Posts() {
   const posts = await prisma.post.findMany({
     include: {
@@ -22,6 +21,7 @@ export default async function Posts() {
           </li>
         ))}
       </ul>
+
     </div>
   );
 }
